@@ -1683,14 +1683,7 @@
         
         // 设置移动端折叠功能
         function setupMobileCollapsible() {
-            // 为所有可折叠标题添加触摸事件支持
-            const collapsibles = document.querySelectorAll('.collapsible');
-            collapsibles.forEach(element => {
-                // 移除可能存在的旧事件监听器
-                element.replaceWith(element.cloneNode(true));
-            });
-            
-            // 重新获取元素并添加事件
+            // 为所有可折叠标题添加触摸事件支持（不移除原有onclick）
             document.querySelectorAll('.collapsible').forEach(element => {
                 // 获取section id
                 const onclick = element.getAttribute('onclick');
@@ -1701,17 +1694,11 @@
                 
                 const sectionId = match[1];
                 
-                // 添加触摸事件（移动端优先）
+                // 添加触摸事件支持（移动端）
                 element.addEventListener('touchstart', function(e) {
-                    e.preventDefault();
+                    // 不阻止默认行为，让onclick也能触发
                     toggleSection(sectionId);
-                }, { passive: false });
-                
-                // 添加点击事件（桌面端）
-                element.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    toggleSection(sectionId);
-                });
+                }, { passive: true });
             });
             
             console.log('✅ 移动端折叠功能已初始化');
